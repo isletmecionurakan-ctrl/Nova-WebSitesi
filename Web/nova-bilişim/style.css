@@ -1,0 +1,316 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    color: white;
+    overflow-x: hidden;
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Arka Plan */
+.background {
+    background: url('2.jpg') no-repeat center center/cover; /* 2.jpg senin arka planın */
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%;
+    height: 100vh;
+    z-index: -1;
+    filter: brightness(0.7);
+}
+
+/* Header */
+header {
+    flex: 1;
+    width: 100%;
+    padding: 200px 20%;
+    position: relative;
+    
+}
+
+
+
+/* Logo (sol üst) */
+.nav-left {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    position: absolute;
+    top: 20px;
+    left: 40px;
+}
+
+.nav-left a {
+    display: inline-block;
+}
+
+.logo {
+    width: 130px;
+    height: auto;
+    filter: drop-shadow(0 0 10px #00aaff);
+    transition: transform 0.3s ease;
+}
+
+.logo:hover {
+    transform: scale(1.05);
+}
+
+/* Sağ üst butonlar */
+.nav-right {
+    position: absolute;
+    top: 30px;
+    right: 40px;
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+/* "Üye Girişi" butonunu en sağa almak için */
+.nav-right .login-btn {
+    margin-left: 20px;
+}
+
+/* Hero alanı */
+.hero {
+    text-align: center;
+    margin-top: 200px;
+    animation: fadeIn 2s ease-in-out;
+}
+
+.hero p {
+    font-size: 1.4rem;
+    color: #e0e0e0;
+}
+
+/* Butonlar */
+.btn {
+    background: #00aaff;
+    color: white;
+    padding: 12px 25px;
+    border-radius: 25px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: all 0.3s ease;
+}
+
+.btn:hover {
+    background: #0088cc;
+    transform: scale(1.05);
+}
+
+.btn-outline {
+    background: transparent;
+    border: 2px solid #00aaff;
+}
+
+.btn-outline:hover {
+    background: #00aaff;
+}
+
+/* Footer */
+footer {
+    text-align: center;
+    padding: 20px;
+    background: rgba(0, 0, 0, 0.8);
+    font-size: 0.9rem;
+    margin-top: auto;
+}
+
+footer a {
+    color: #00aaff;
+    text-decoration: none;
+}
+
+/* Animasyon */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Responsive (mobil görünüm) */
+@media (max-width: 768px) {
+    .nav-left {
+        position: static;
+        justify-content: center;
+        margin-bottom: 20px;
+    }
+
+    .nav-right {
+        position: static;
+        justify-content: center;
+        flex-wrap: wrap;
+        margin-bottom: 20px;
+    }
+
+    .hero {
+        margin-top: 150px;
+        padding: 0 10px;
+    }
+
+    .logo {
+        width: 100px;
+    }
+}
+/* …önceki CSS kodların… */
+
+.disabled-btn {
+    opacity: 0.5;
+    cursor: not-allowed;
+    pointer-events: none;
+}
+
+.active-btn {
+    background: #00aaff;
+    color: white;
+}
+.yazi{
+    text-align: center;
+    padding: 100px 20px;
+    font-size: 1.2rem;
+    color: #e0e0e0;
+    
+}
+
+.dashboard {
+    text-align: center;
+    padding: 100px 20px;
+    font-size: 1.2rem;
+    color: #e0e0e0;
+}
+.disabled-btn {
+    opacity: 0.5;
+    cursor: not-allowed;
+    pointer-events: none;
+}
+
+.active-btn {
+    background: #00aaff;
+    color: white;
+}
+
+
+/* Login sayfası */
+.login-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: calc(100vh - 80px); /* header ve footer düşüldü */
+    padding: 20px;
+}
+
+.login-box {
+    background: rgba(0,0,0,0.8);
+    padding: 40px;
+    border-radius: 15px;
+    width: 100%;
+    max-width: 400px;
+    text-align: center;
+    box-shadow: 0 0 20px rgba(0,170,255,0.5);
+    animation: fadeIn 1s ease-in-out;
+}
+
+.login-box h2 {
+    margin-bottom: 20px;
+    color: #00aaff;
+}
+
+.login-box input, .login-box select {
+    width: 100%;
+    padding: 12px;
+    margin: 10px 0;
+    border-radius: 8px;
+    border: none;
+    font-size: 1rem;
+}
+
+.login-box button {
+    width: 100%;
+    margin-top: 10px;
+}
+
+.login-box button:hover {
+    transform: scale(1.05);
+}
+/* Tablar */
+.tab-buttons {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 20px;
+}
+
+.tab-buttons button {
+    flex: 1;
+    padding: 10px;
+    border: none;
+    background: rgba(0,170,255,0.3);
+    color: white;
+    cursor: pointer;
+    font-weight: bold;
+    transition: all 0.3s ease;
+}
+
+.tab-buttons button.active-tab {
+    background: #00aaff;
+    color: white;
+}
+
+.tab-buttons button:hover {
+    background: #0088cc;
+}
+
+.form-message {
+    margin-top: 10px;
+    font-size: 0.9rem;
+}
+/* Section Başlığı */
+.section-title {
+    text-align: center;
+    font-size: 2rem;
+    color: #00aaff;
+    margin-bottom: 40px;
+}
+
+/* Card Container */
+.cards {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+/* Card Stili */
+.card {
+    background: rgba(0,0,0,0.75);
+    padding: 30px 20px;
+    border-radius: 15px;
+    width: 300px;
+    text-align: center;
+    transition: all 0.3s ease;
+    box-shadow: 0 0 10px rgba(0,170,255,0.3);
+}
+
+.card h3 {
+    color: #00aaff;
+    margin-bottom: 15px;
+}
+
+.card p {
+    color: #e0e0e0;
+    margin-bottom: 20px;
+    font-size: 1rem;
+}
+
+/* Hover Efekti */
+.card:hover {
+    transform: translateY(-10px) scale(1.03);
+    box-shadow: 0 0 20px rgba(0,170,255,0.6);
+}
+
+
+

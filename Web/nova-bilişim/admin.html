@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Yetkili Dashboard | Nova Bilişim</title>
+<link rel="stylesheet" href="style.css">
+<style>
+/* Dashboard Başlık */
+.dashboard h1 {
+    text-align: center;
+    color: #00aaff;
+    margin: 30px 0 10px 0;
+}
+
+/* Dashboard alt başlık / açıklama */
+.dashboard p {
+    text-align: center;
+    color: #e0e0e0;
+    margin-bottom: 40px;
+}
+
+/* Cards Container */
+.cards {
+    display: flex;
+    gap: 20px;
+    overflow-x: auto;        /* her zaman yatay */
+    padding-bottom: 10px;
+}
+
+.cards::-webkit-scrollbar {
+    height: 8px;
+}
+
+.cards::-webkit-scrollbar-thumb {
+    background: rgba(0,170,255,0.5);
+    border-radius: 10px;
+}
+
+/* Card Stili */
+.card {
+    background: rgba(0,0,0,0.75);
+    border-radius: 15px;
+    min-width: 250px;      /* minimum genişlik */
+    flex: 0 0 auto;        /* küçülme engellenir */
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between; /* yazıyı altta hizala */
+    box-shadow: 0 0 10px rgba(0,170,255,0.3);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card h3 {
+    color: #00aaff;
+    margin-bottom: 15px;
+}
+
+.card p {
+    color: #e0e0e0;
+    font-size: 1rem;
+    flex-grow: 1;
+    margin-bottom: 15px;
+}
+
+.card a {
+    align-self: flex-start;
+}
+
+.card:hover {
+    transform: translateY(-5px) scale(1.03);
+    box-shadow: 0 0 20px rgba(0,170,255,0.6);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .cards {
+        gap: 15px;
+    }
+}
+</style>
+</head>
+<body>
+<div class="background"></div>
+
+<header>
+    <div class="nav-left">
+        <a href="index.html">
+            <img src="1.jpg" alt="Nova Bilişim Logo" class="logo">
+        </a>
+    </div>
+    <div class="nav-right">
+        <p style="color:white; margin-right:15px;">Yetkili Panel</p>
+        <a href="index.html" class="btn btn-outline login-btn">Çıkış</a>
+    </div>
+    <h2 class="section-title">- Tüm İşler -</h2>
+    
+</header>
+
+<main class="dashboard">
+    
+
+    <section class="services" id="services">
+        <div class="container">
+            <div class="cards">
+                <div class="card">
+                    <h3>Canlı Destek</h3>
+                    <p></p>
+                    <a href="admin-chat.html" class="btn btn-outline">Görüntüle</a>
+                </div>
+                <div class="card">
+                    <h3>Web Sitesi</h3>
+                    <p>Web Sitesi İstekleri</p>
+                    <a href="webtasarım.html" class="btn btn-outline">Görüntüle</a>
+                </div>
+
+
+                <div class="card">
+                    <h3>Logo&Banner</h3>
+                    <p>Logo&Banner İstekleri</p>
+                    <a href="#" class="btn btn-outline">Görüntüle</a>
+                </div>
+
+                <div class="card">
+                    <h3>Mta:Sa</h3>
+                    <p>Mta:Sa İstekleri</p>
+                    <a href="#" class="btn btn-outline">Yönet</a>
+                </div>
+                <div class="card">
+                    <h3>Discord Bot</h3>
+                    <p>Discord İstekleri</p>
+                    <a href="#" class="btn btn-outline">Yönet</a>
+                </div>
+           
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer id="contact">
+<p>© 2025 Nova Bilişim | <a href="mailto:Novabilişim@gmail.com">Novabilişim@gmail.com</a></p>
+</footer>
+</body>
+</html>

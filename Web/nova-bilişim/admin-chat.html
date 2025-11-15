@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Canlı Destek | Nova Bilişim</title>
+<link rel="stylesheet" href="style.css">
+<style>
+body, html {margin:0;padding:0;font-family:'Poppins',sans-serif;height:100%;background:url('2.jpg') no-repeat center center/cover;color:white;}
+.background{position:fixed;top:0;left:0;width:100%;height:100%;z-index:-1;filter:brightness(0.7);}
+header{display:flex;justify-content:space-between;align-items:center;padding:20px 5%;}
+header .logo{width:120px;}
+header a.btn-outline{padding:10px 20px;border:2px solid #00aaff;border-radius:25px;color:white;text-decoration:none;transition:0.3s;}
+header a.btn-outline:hover{background:#00aaff;}
+.chat-container{display:flex;flex-direction:row;height:calc(100vh - 80px);gap:20px;padding:20px 5%;}
+.user-list{width:250px;background:rgba(0,0,0,0.7);border-radius:15px;overflow-y:auto;padding:15px;}
+.user-list h3{text-align:center;color:#00aaff;margin-bottom:15px;}
+.user-list div.user{background:rgba(0,170,255,0.2);padding:10px;margin-bottom:10px;border-radius:10px;cursor:pointer;transition:all 0.3s ease;}
+.user-list div.user:hover{background:rgba(0,170,255,0.4);}
+.chat-box{flex:1;background:rgba(0,0,0,0.75);border-radius:15px;display:flex;flex-direction:column;padding:15px;}
+.messages{flex:1;overflow-y:auto;margin-bottom:10px;}
+.message{padding:10px;margin-bottom:10px;border-radius:10px;max-width:70%;}
+.message.admin{background:#00aaff;align-self:flex-end;}
+.message.user{background:#444;align-self:flex-start;}
+.input-box{display:flex;gap:10px;}
+.input-box input{flex:1;padding:10px;border-radius:25px;border:none;font-size:1rem;}
+.input-box button{padding:10px 20px;border:none;border-radius:25px;background:#00aaff;color:white;font-weight:bold;cursor:pointer;transition:0.3s;}
+.input-box button:hover{background:#0088cc;}
+@media(max-width:768px){.chat-container{flex-direction:column;}.user-list{width:100%;display:flex;overflow-x:auto;gap:10px;}.user-list div.user{flex:0 0 auto;white-space:nowrap;}}
+</style>
+</head>
+<body>
+<div class="background"></div>
+
+<header>
+    <a href="admin.html"><img src="1.jpg" alt="Nova Bilişim Logo" class="logo"></a>
+    <a href="admin.html" class="btn-outline">Geri</a>
+</header>
+
+<div class="chat-container">
+    <div class="user-list" id="userList">
+        <h3>Üyeler</h3>
+    </div>
+    <div class="chat-box">
+        <div class="messages" id="messages">
+            <p style="text-align:center;color:#00aaff;">Bir üye seçin</p>
+        </div>
+        <div class="input-box">
+            <input type="text" id="messageInput" placeholder="Mesaj yazın...">
+            <button onclick="sendMessage()">Gönder</button>
+        </div>
+    </div>
+</div>
+
+<script>
+const role = 'admin';
+let registeredUsers = JSON.parse(localStorage.getItem('registeredUsers')) || [];
+const userListDiv = document.getElementById('userList');
+
+if(registeredUsers.length===0){
+    userListDiv.innerHTML += `<p style="color:#e0e0e0;text-align:center;">Henüz üye yok</p>`;
+} else {
+    registeredUsers.forEach(user=>{
+        const div = document.createElement('div');
+        div.classList.add('user');
+        div.textContent = user;
+        div.onclick = ()=>selectUser(user);
+        userListDiv.appendChild(div);
+    });
+}
+
+let currentUser = null;
+
+function selectUser(user){
+    currentUser = user;
+    loadMessages(user);
+}
+
+function loadMessages(user){
+    const messages = document.getElementById('messages');
+    messages.innerHTML='';
+    const saved = JSON.parse(localStorage.getItem(`messages_${user}`)) || [];
+    if(saved.length===0){
+        messages.innerHTML = `<p style="text-align:center;color:#00aaff;">${user} ile sohbet başlatıldı</p>`;
+    } else {
+        saved.forEach(msg=>{
+            const div = document.createElement('div');
+            div.classList.add('message',msg.sender);
+            div.textContent = msg.text;
+            messages.appendChild(div);
+        });
+    }
+    messages.scrollTop = messages.scrollHeight;
+}
+
+function sendMessage(){
+    const input = document.getElementById('messageInput');
+    const text = input.value.trim();
+    if(!text || !currentUser) return;
+    const messages = document.getElementById('messages');
+    const msgDiv = document.createElement('div');
+    msgDiv.classList.add('message','admin');
+    msgDiv.textContent=text;
+    messages.appendChild(msgDiv);
+    saveMessage('admin',text);
+    input.value='';
+    messages.scrollTop = messages.scrollHeight;
+}
+
+function saveMessage(sender,text){
+    const key = `messages_${currentUser}`;
+    const saved = JSON.parse(localStorage.getItem(key)) || [];
+    saved.push({sender,text});
+    localStorage.setItem(key,JSON.stringify(saved));
+}
+</script>
+</body>
+</html>

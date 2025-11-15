@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<title>Üye Canlı Destek</title>
+<link rel="stylesheet" href="style.css">
+
+<style>
+/* --- ARKA PLAN --- */
+body {
+  
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: url("2.jpg") no-repeat center center fixed;
+    background-size: cover;
+}
+
+/* Chat Kapsayıcı */
+.chat-container {
+    width: 95%;
+    max-width: 550px;
+    margin: 80px auto;
+    background: rgba(0,0,0,0.85);
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: 0 0 20px #00aaff;
+}
+
+/* Başlık */
+.chat-container h2 {
+    color: #00aaff;
+    text-align: center;
+    margin-bottom: 15px;
+}
+
+/* Admin çevrimiçi durumu */
+.status {
+    color: #fff;
+    font-size: 14px;
+    margin-bottom: 10px;
+}
+
+/* Mesaj Alanı */
+.messages {
+    height: 350px;
+    overflow-y: auto;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid #00aaff;
+    border-radius: 10px;
+    padding: 10px;
+    color: white;
+}
+
+/* Mesaj balonları */
+.message {
+    margin: 8px 0;
+    padding: 8px;
+    border-radius: 8px;
+    max-width: 80%;
+}
+
+.user {
+    background: rgba(0,150,255,0.3);
+    align-self: flex-end;
+}
+
+.admin {
+    background: rgba(255,50,50,0.3);
+    align-self: flex-start;
+}
+
+/* Inputlar */
+input[type="text"] {
+    width: 75%;
+    padding: 10px;
+    border-radius: 8px;
+    border: none;
+    margin-top: 10px;
+}
+
+input[type="file"] {
+    margin-top: 10px;
+    color: white;
+}
+
+button {
+    padding: 10px 15px;
+    border: none;
+    border-radius: 8px;
+    background: #00aaff;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #0088cc;
+}
+
+#typing {
+    color: #ccc;
+    margin-top: 5px;
+    font-size: 12px;
+}
+</style>
+
+</head>
+<body>
+
+<div class="chat-container" >
+ 
+  
+    <h2>Canlı Destek</h2>
+    <p class="status">Yetkili Durumu: <span id="status">🔴 Çevrimdışı</span></p>
+
+    <div id="messages" class="messages"></div>
+    <p id="typing">Yetkili yazıyor...</p>
+
+    <input type="file" id="imageInput"><br>
+
+    <input type="text" id="msg" placeholder="Mesaj yaz...">
+    <button onclick="sendMessage()">Gönder</button>
+</div>
+
+<script>
+/* Aynı JavaScript - bozulmadan */
+let username = localStorage.getItem("activeUser");
+let chatKey = "chat_" + username;
+
+function loadChat() {
+    let data = JSON.parse(localStorage.getItem(chatKey)) || [];
+    let box = document.getElementById("messages");
+    box.innerHTML = "";
+
+    data.forEach(m => {
+        let cls = m.sender === "user" ? "user" : "admin";
+        box.innerHTML += `<div class="message ${cls}">${m.text}</div>`;
+        if (m.image) box.innerHTML += `<img src="${m.image}" width="200" style="border-radius:10px;">`;
+    });
+
+    box.scrollTop = box.scrollHeight;
+}
+loadChat();
+
+function sendMessage() {
+    let msg = document.getElementById("msg").value;
+    let img = document.getElementById("imageInput").files[0];
+
+    if (!msg && !img) return;
+
+    let chat = JSON.parse(localStorage.getItem(chatKey)) || [];
+    let m = { sender:"user", text:msg, image:null };
+
+    if (img) {
+        let r = new FileReader();
+        r.onload = () => {
+            m.image = r.result;
+            chat.push(m);
+            localStorage.setItem(chatKey, JSON.stringify(chat));
+            loadChat();
+        };
+        r.readAsDataURL(img);
+    } else {
+        chat.push(m);
+        localStorage.setItem(chatKey, JSON.stringify(chat));
+        loadChat();
+    }
+
+    document.getElementById("msg").value = "";
+    document.getElementById("imageInput").value = "";
+}
+
+/* Admin yazıyor bildirimi */
+window.addEventListener("storage", (e) => {
+    if (e.key === "typing") {
+        document.getElementById("typing").style.display = e.newValue === "true" ? "block" : "none";
+    }
+});
+
+/* Admin online */
+setInterval(() => {
+    let online = localStorage.getItem("adminOnline");
+    document.getElementById("status").innerHTML = online === "true" ? "🟢 Çevrimici" : "🔴 Çevrimdışı";
+}, 500);
+</script>
+
+</body>
+</html>

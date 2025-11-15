@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Giriş / Kayıt | Nova Bilişim</title>
+<link rel="stylesheet" href="style.css">
+<style>
+/* Login Container */
+.login-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: calc(100vh - 80px);
+    padding: 20px;
+}
+
+.login-box {
+    background: rgba(0,0,0,0.85);
+    padding: 40px;
+    border-radius: 15px;
+    width: 100%;
+    max-width: 400px;
+    text-align: center;
+    box-shadow: 0 0 20px rgba(0,170,255,0.5);
+    animation: fadeIn 1s ease-in-out;
+}
+
+.login-box h2 {
+    margin-bottom: 20px;
+    color: #00aaff;
+}
+
+/* Tab Buttons */
+.tab-buttons {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 20px;
+}
+
+.tab-buttons button {
+    flex: 1;
+    padding: 10px;
+    border: none;
+    background: rgba(0,170,255,0.3);
+    color: white;
+    cursor: pointer;
+    font-weight: bold;
+    transition: all 0.3s ease;
+}
+
+.tab-buttons button.active-tab {
+    background: #00aaff;
+}
+
+.tab-buttons button:hover {
+    background: #0088cc;
+}
+
+/* Inputs */
+.login-box input {
+    width: 100%;
+    padding: 12px;
+    margin: 10px 0;
+    border-radius: 8px;
+    border: none;
+    font-size: 1rem;
+}
+
+/* Buttons */
+.login-box button[type="submit"] {
+    width: 100%;
+    margin-top: 10px;
+    border-radius: 25px;
+    border: none;
+    padding: 12px;
+    background: #00aaff;
+    color: white;
+    font-weight: bold;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.login-box button[type="submit"]:hover {
+    background: #0088cc;
+    transform: scale(1.03);
+}
+
+/* Message */
+.form-message {
+    margin-top: 10px;
+    font-size: 0.9rem;
+}
+</style>
+</head>
+<body>
+<div class="background"></div>
+
+<div class="nav-left">
+    <a href="index.html">
+        <img src="1.jpg" alt="Nova Bilişim Logo" class="logo">
+    </a>
+</div>
+
+<main class="login-container">
+    <div class="login-box">
+        <div class="tab-buttons">
+            <button id="loginTab" class="active-tab">Giriş Yap</button>
+            <button id="registerTab">Kayıt Ol</button>
+        </div>
+
+        <!-- Giriş Formu -->
+        <form id="loginForm">
+            <input type="text" id="loginUsername" placeholder="Kullanıcı Adı" required>
+            <input type="password" id="loginPassword" placeholder="Şifre" required>
+            <button type="submit" class="btn login-btn">Giriş Yap</button>
+            <p id="loginMessage" class="form-message"></p>
+        </form>
+
+        <!-- Kayıt Formu -->
+        <form id="registerForm" style="display:none;">
+            <input type="text" id="regUsername" placeholder="Kullanıcı Adı" required>
+            <input type="password" id="regPassword" placeholder="Şifre" required>
+            <button type="submit" class="btn login-btn">Kayıt Ol</button>
+            <p id="registerMessage" class="form-message"></p>
+        </form>
+    </div>
+</main>
+
+<footer id="contact">
+<p>© 2025 Nova Bilişim | <a href="mailto:info@novabilisim.com">info@novabilisim.com</a></p>
+</footer>
+
+<script>
+// Tablar arası geçiş
+const loginTab = document.getElementById('loginTab');
+const registerTab = document.getElementById('registerTab');
+const loginForm = document.getElementById('loginForm');
+const registerForm = document.getElementById('registerForm');
+
+loginTab.addEventListener('click', () => {
+    loginForm.style.display = 'block';
+    registerForm.style.display = 'none';
+    loginTab.classList.add('active-tab');
+    registerTab.classList.remove('active-tab');
+});
+
+registerTab.addEventListener('click', () => {
+    loginForm.style.display = 'none';
+    registerForm.style.display = 'block';
+    loginTab.classList.remove('active-tab');
+    registerTab.classList.add('active-tab');
+});
+
+// Kayıtlı üye listesi
+let registeredUsers = JSON.parse(localStorage.getItem('users')) || [];
+
+// Adminleri manuel tanımla
+const admins = [
+    {username: "admin", password: "6161"},
+    {username: "Genel Sorumlu", password: ""},
+    {username: "Web", password: ""},
+    {username: "Logo", password: ""},
+    {username: "Dc", password: ""},
+    {username: "Mta:Sa", password: ""}
+
+
+];
+
+// Kayıt
+registerForm.addEventListener('submit', function(e){
+    e.preventDefault();
+    const username = document.getElementById('regUsername').value.trim();
+    const password = document.getElementById('regPassword').value.trim();
+
+    if(registeredUsers.find(u => u.username === username)){
+        registerMessage.style.color = "#ff6b6b";
+        registerMessage.textContent = "Bu kullanıcı adı zaten kayıtlı!";
+        return;
+    }
+
+    registeredUsers.push({username, password, role: "member"});
+    localStorage.setItem('users', JSON.stringify(registeredUsers));
+
+    registerMessage.style.color = "#00ff99";
+    registerMessage.textContent = "Kayıt başarılı! Giriş yapabilirsiniz.";
+    registerForm.reset();
+});
+
+// Login
+loginForm.addEventListener('submit', function(e){
+    e.preventDefault();
+    const username = document.getElementById('loginUsername').value.trim();
+    const password = document.getElementById('loginPassword').value.trim();
+
+    // Öncelikle admin kontrolü
+    const admin = admins.find(a => a.username === username && a.password === password);
+    if(admin){
+        localStorage.setItem('currentUser', username);
+        localStorage.setItem('role','admin');
+        loginMessage.style.color = "#00ff99";
+        loginMessage.textContent = "Admin girişi başarılı! Yönlendiriliyorsunuz...";
+        setTimeout(()=> window.location.href = "admin.html", 1000);
+        return;
+    }
+
+    // Üye kontrolü
+    const user = registeredUsers.find(u => u.username === username && u.password === password);
+    if(user){
+        localStorage.setItem('currentUser', username);
+        localStorage.setItem('role','member');
+        loginMessage.style.color = "#00ff99";
+        loginMessage.textContent = "Giriş başarılı! Yönlendiriliyorsunuz...";
+        setTimeout(()=> window.location.href = "üye.html", 1000);
+        return;
+    }
+
+    loginMessage.style.color = "#ff6b6b";
+    loginMessage.textContent = "Kullanıcı adı veya şifre hatalı!";
+});
+</script>
+</body>
+</html>

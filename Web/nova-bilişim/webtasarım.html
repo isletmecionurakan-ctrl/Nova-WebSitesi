@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Web Tasarımlarım | Nova Bilişim</title>
+<link rel="stylesheet" href="style.css">
+
+<style>
+/* Sayfa Başlığı */
+.gallery-title {
+    text-align: center;
+    margin-top: 120px;
+    margin-bottom: 20px;
+    color: #00aaff;
+    font-size: 2rem;
+}
+
+/* Galeri Alanı */
+.gallery-container {
+    width: 90%;
+    max-width: 1100px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 15px;
+    padding-bottom: 50px;
+}
+
+/* Her Fotoğraf Kutusu */
+.gallery-item {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    border-radius: 10px;
+    overflow: hidden;
+    background: rgba(255,255,255,0.08);
+    backdrop-filter: blur(4px);
+    border: 1px solid rgba(0,170,255,0.2);
+    cursor: pointer;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.gallery-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.gallery-item:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 20px rgba(0,170,255,0.6);
+}
+
+/* POPUP (Lightbox) */
+.popup-bg {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: rgba(0,0,0,0.85);
+    backdrop-filter: blur(3px);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 999;
+}
+
+.popup-bg img {
+    max-width: 90%;
+    max-height: 85%;
+    border-radius: 12px;
+    box-shadow: 0 0 25px rgba(0,170,255,0.7);
+    animation: fadeScale 0.3s ease;
+}
+
+/* Açılış Animasyonu */
+@keyframes fadeScale {
+    from { opacity: 0; transform: scale(0.7); }
+    to { opacity: 1; transform: scale(1); }
+}
+</style>
+
+</head>
+<body>
+<div class="background"></div>
+
+<header>
+    <div class="nav-left">
+        <a href="üye.html">
+            <img src="1.jpg" alt="Nova Bilişim Logo" class="logo">
+        </a>
+    </div>
+    <h2 class="gallery-title">Web Tasarımlarım</h2>
+
+    <div class="nav-right">
+        <a href="üye.html" class="btn btn-outline">Geri Dön</a>
+    </div>
+</header>
+
+
+<div class="gallery-container">
+
+    <!-- FOTOĞRAFLARI BURAYA YÜKLEYECEKSİN -->
+    <div class="gallery-item">
+        <img src="1.jpg" alt="Tasarım 1">
+    </div>
+
+    <div class="gallery-item">
+        <img src="2.jpg" alt="Tasarım 2">
+    </div>
+
+    <div class="gallery-item">
+        <img src="3.jpg" alt="Tasarım 3">
+    </div>
+
+    <div class="gallery-item">
+        <img src="tasarim4.jpg" alt="Tasarım 4">
+    </div>
+
+    <div class="gallery-item">
+        <img src="tasarim5.jpg" alt="Tasarım 5">
+    </div>
+
+   
+</div>
+
+<!-- POPUP BÜYÜK FOTOĞRAF -->
+<div class="popup-bg" id="popup">
+    <img id="popupImg" src="" alt="">
+</div>
+
+<footer id="contact">
+<p>© 2025 Nova Bilişim | <a href="mailto:Novabilişim@gmail.com">Novabilişim@gmail.com</a></p>
+</footer>
+
+<script>
+// Popup elemanları
+const popup = document.getElementById("popup");
+const popupImg = document.getElementById("popupImg");
+
+// Tüm resimleri seç
+document.querySelectorAll(".gallery-item img").forEach(img => {
+    img.addEventListener("click", () => {
+        popupImg.src = img.src;   // Fotoğrafı popup'a koy
+        popup.style.display = "flex";
+    });
+});
+
+// Popup tıklanınca kapansın
+popup.addEventListener("click", () => {
+    popup.style.display = "none";
+});
+</script>
+
+</body>
+</html>
